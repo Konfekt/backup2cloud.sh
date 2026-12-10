@@ -2,17 +2,19 @@
 
 # Setup keychain to pass passphrase to ssh in cron jobs
 [ -z "$HOSTNAME" ] && HOSTNAME="$(uname -n)"
+# shellcheck disable=SC1090
 [ -f ~/.keychain/"$HOSTNAME"-sh ] && . ~/.keychain/"$HOSTNAME"-sh
 
 # CONFIG {{{
 FROM_FOLDER=$HOME
-TO_FOLDER="REMOTE_USER@SERVER:REMOTE_PATH/$HOSTNAME/home/$USER"
+TO_FOLDER="REMOTE_USER@SERVER:REMOTE_PATH/$HOSTNAME/home/${USER:-$(id -un)}"
 
-FILES_FILE=$XDG_CONFIG_HOME/backups/cloud/bkpHome2Cloud.files
-INCLUDE_FILE=$XDG_CONFIG_HOME/backups/cloud/bkpHome2Cloud.include
-EXCLUDE_FILE=$XDG_CONFIG_HOME/backups/cloud/bkpHome2Cloud.exclude
+CONFIG_DIR=${XDG_CONFIG_HOME:-$HOME/.config}/backups/cloud
+FILES_FILE=$CONFIG_DIR/bkpHome2Cloud.files
+INCLUDE_FILE=$CONFIG_DIR/bkpHome2Cloud.include
+EXCLUDE_FILE=$CONFIG_DIR/bkpHome2Cloud.exclude
 
-LOG_FILE=$XDG_CACHE_HOME/backups/cloud/bkpHome2Cloud.log
+LOG_FILE=${XDG_CACHE_HOME:-$HOME/.cache}/backups/cloud/bkpHome2Cloud.log
 # CONFIG }}}
 
 LOG_FILE_DIR=$(dirname "${LOG_FILE}")
