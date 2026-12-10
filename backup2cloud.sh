@@ -20,8 +20,12 @@ LOG_FILE=${XDG_CACHE_HOME:-$HOME/.cache}/backups/cloud/bkpHome2Cloud.log
 mkdir -p "$(dirname "$LOG_FILE")"
 
 # Because --files-from disables --recursive in --archive it must enable explicitly.
-RSYNC_BKP_ARGS=(--recursive --archive --hard-links --ignore-errors --modify-window=1 --delete --compress --partial --human-readable --info=progress2)
-SSH_ARGS="-v -P"
+# No --ignore-errors: with --delete it would remove files on the server even if reading the source failed.
+RSYNC_BKP_ARGS=(--recursive --archive --hard-links --modify-window=1 --delete --compress --partial --human-readable --info=progress2)
+SSH_ARGS="-v"
+
+# Optional extra include rules
+[ -f "$INCLUDE_FILE" ] && RSYNC_BKP_ARGS+=(--include-from="$INCLUDE_FILE")
 
 # Skip files without read access
 cd "$FROM_FOLDER" || exit 1
@@ -31,6 +35,6 @@ find . ! -readable -o -type d ! -executable 2>/dev/null |
 sed --expression='s:^\./:/:' --expression='s:[?*\\[]:\\&:g' >> "$exclude_unreadable"
 
 # Backup Local -> Cloud:
-rsync "${RSYNC_BKP_ARGS[@]}" --rsh="ssh $SSH_ARGS" --log-file="$LOG_FILE" --include-from="$INCLUDE_FILE" --files-from="$FILES_FILE" --exclude-from="$EXCLUDE_FILE" --exclude-from="$exclude_unreadable" "$FROM_FOLDER" "$TO_FOLDER"
+rsync "${RSYNC_BKP_ARGS[@]}" --rsh="ssh $SSH_ARGS" --log-file="$LOG_FILE" --files-from="$FILES_FILE" --exclude-from="$EXCLUDE_FILE" --exclude-from="$exclude_unreadable" "$FROM_FOLDER" "$TO_FOLDER"
 
 #  ex: set foldmethod=marker: 
