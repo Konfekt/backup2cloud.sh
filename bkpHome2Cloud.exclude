@@ -17,11 +17,10 @@
 /.config/.mozilla/firefox/*/signedInUser*.json
 
 /.config/.chromium/Default/Login Data*
+/.config/chromium/Default/Login Data*
 
 /.config/syncthing/*.pem
 /.config/syncthing/csrftokens.txt
-/.config/syncthing/key.pem/
-/.config/syncthing/https-key.pem/
 
 /.config/copyq/*.dat
 /.local/share/greenclip.*
@@ -44,8 +43,6 @@
 /.config/.goldendict/index/
 
 /.config/.recoll/*.rws
-/.local/share/baloo/
-/.local/share/recoll/
 
 /.local/share/Trash/
 
@@ -94,7 +91,6 @@ logs/
 # Core latex/pdflatex auxiliary files:
 *.aux
 *.lof
-*.log
 *.lot
 *.fls
 *.out
